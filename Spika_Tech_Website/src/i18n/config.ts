@@ -99,6 +99,17 @@ export async function updatePageTranslations(locale: string) {
       }
     });
 
+    // Actualizar imágenes con data-i18n-src (p. ej. sellos por idioma)
+    document.querySelectorAll('[data-i18n-src]').forEach(element => {
+      const key = element.getAttribute('data-i18n-src');
+      if (key && element instanceof HTMLImageElement) {
+        const translation = getNestedTranslation(translations, key);
+        if (translation && translation !== key && element.getAttribute('src') !== translation) {
+          element.setAttribute('src', translation);
+        }
+      }
+    });
+
     // Actualizar botones de idioma activo
     document.querySelectorAll('.language-btn').forEach(btn => {
       const btnLang = btn.getAttribute('data-lang');

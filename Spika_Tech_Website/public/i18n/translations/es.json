@@ -112,6 +112,7 @@
     "contacto": "Contacto"
   },
   "Footer": {
+    "mentorDaySeal": "/assets/MentorDay/Sello_Beca_MentorDay_es.webp",
     "address": {
       "street": "Calle Alcalá de Guadaíra 6",
       "city": "Madrid (28018)"
